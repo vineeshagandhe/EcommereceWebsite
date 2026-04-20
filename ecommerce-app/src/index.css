@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base ─── */
+@layer base {
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #080010;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: #050008; }
+  ::-webkit-scrollbar-thumb { background: #7c3aed; border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #8b5cf6; }
+}
+
+/* ─── Component utilities ─── */
+@layer components {
+  /* Glassmorphism card — dark mode */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+  }
+
+  /* Glassmorphism button — dark mode */
+  .glass-btn {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  /* Input base style */
+  .input-base {
+    @apply w-full px-4 py-3 rounded-xl text-white placeholder-gray-500
+           bg-white/5 border border-white/10
+           focus:outline-none focus:border-violet-400 focus:ring-1 focus:ring-violet-400
+           transition-all duration-200 text-sm;
+  }
+
+  .input-error {
+    @apply border-red-500/50 focus:border-red-400 focus:ring-red-400;
+  }
+}
+
+/* ─── Light mode overrides ─── */
+html:not(.dark) body {
+  background-color: #f5f3ff;
+  color: #1e1b4b;
+}
+html:not(.dark) .glass-card {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(124, 58, 237, 0.18);
+  color: #1e1b4b;
+}
+html:not(.dark) .glass-btn {
+  background: rgba(124, 58, 237, 0.10);
+  border-color: rgba(124, 58, 237, 0.20);
+}
+html:not(.dark) section {
+  /* sections default dark, explicit bg overrides handle theming */
+}
+
+/* ─── Animations ─── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-18px); }
+}
+
+/* ─── Utility overrides ─── */
+.line-clamp-1 { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; }
+.line-clamp-2 { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
